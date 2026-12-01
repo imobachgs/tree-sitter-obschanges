@@ -1,0 +1,42 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "susechanges",
+      "camelcase": "SUSEChanges",
+      "title": "SUSE changes file",
+      "scope": "source.susechanges",
+      "file-types": [
+        "changes"
+      ],
+      "injection-regex": "^susechanges$",
+      "class-name": "TreeSitterSusechanges"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "SUSE changes file",
+    "authors": [
+      {
+        "name": "Imobach González Sosa",
+        "email": "igonzalezsosa@suse.com",
+        "url": "https://imobachgs.github.io/"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/tree-sitter/tree-sitter-susechanges",
+      "funding": ""
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": false,
+    "java": false,
+    "node": true,
+    "python": false,
+    "rust": true,
+    "swift": false,
+    "zig": false
+  }
+}

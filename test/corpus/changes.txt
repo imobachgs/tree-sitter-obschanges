@@ -1,0 +1,121 @@
+================================================================================
+Single entry with one item
+================================================================================
+-------------------------------------------------------------------
+Thu Nov 26 10:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Support setting the bootloader type.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (change
+    (separator)
+    (header
+      (datetime
+        (dow)
+        (month)
+        (dom)
+        (time)
+        (tz)
+        (year))
+      (author
+        (name)
+        (email)))
+    (item
+      (bullet)
+      (text))))
+
+================================================================================
+Multi-line item and nested list
+================================================================================
+-------------------------------------------------------------------
+Wed Nov 25 11:42:38 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Improve the questions API (gh#agama-project/agama#2028):
+  - Add a title to each question.
+  - Fix the wrong checksum question.
+- Another item that wraps
+  over two lines.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (change
+    (separator)
+    (header
+      (datetime
+        (dow)
+        (month)
+        (dom)
+        (time)
+        (tz)
+        (year))
+      (author
+        (name)
+        (email)))
+    (item
+      (bullet)
+      (text)
+      (continuation
+        (text))
+      (continuation
+        (text)))
+    (item
+      (bullet)
+      (text)
+      (continuation
+        (text)))))
+
+================================================================================
+Multiple entries
+================================================================================
+-------------------------------------------------------------------
+Wed Nov 25 15:36:17 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- First change.
+
+-------------------------------------------------------------------
+Wed Jul  16 13:22:07 UTC 2025 - Clemens Famulla-Conrad <cfamullaconrad@suse.com>
+
+- Second change.
+- Third change.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (change
+    (separator)
+    (header
+      (datetime
+        (dow)
+        (month)
+        (dom)
+        (time)
+        (tz)
+        (year))
+      (author
+        (name)
+        (email)))
+    (item
+      (bullet)
+      (text)))
+  (change
+    (separator)
+    (header
+      (datetime
+        (dow)
+        (month)
+        (dom)
+        (time)
+        (tz)
+        (year))
+      (author
+        (name)
+        (email)))
+    (item
+      (bullet)
+      (text))
+    (item
+      (bullet)
+      (text))))

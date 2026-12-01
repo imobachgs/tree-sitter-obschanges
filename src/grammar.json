@@ -1,0 +1,336 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
+  "name": "susechanges",
+  "rules": {
+    "source_file": {
+      "type": "REPEAT",
+      "content": {
+        "type": "SYMBOL",
+        "name": "change"
+      }
+    },
+    "change": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "separator"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "header"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "item"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_eol"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "separator": {
+      "type": "PATTERN",
+      "value": "----+[ \\t]*\\r?\\n"
+    },
+    "header": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "datetime"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_sp"
+        },
+        {
+          "type": "STRING",
+          "value": "-"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_sp"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "author"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_eol"
+        }
+      ]
+    },
+    "datetime": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "dow"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_sp"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "month"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_sp"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "dom"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_sp"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "time"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_sp"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "tz"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_sp"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "year"
+        }
+      ]
+    },
+    "dow": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "Mon"
+        },
+        {
+          "type": "STRING",
+          "value": "Tue"
+        },
+        {
+          "type": "STRING",
+          "value": "Wed"
+        },
+        {
+          "type": "STRING",
+          "value": "Thu"
+        },
+        {
+          "type": "STRING",
+          "value": "Fri"
+        },
+        {
+          "type": "STRING",
+          "value": "Sat"
+        },
+        {
+          "type": "STRING",
+          "value": "Sun"
+        }
+      ]
+    },
+    "month": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "Jan"
+        },
+        {
+          "type": "STRING",
+          "value": "Feb"
+        },
+        {
+          "type": "STRING",
+          "value": "Mar"
+        },
+        {
+          "type": "STRING",
+          "value": "Apr"
+        },
+        {
+          "type": "STRING",
+          "value": "May"
+        },
+        {
+          "type": "STRING",
+          "value": "Jun"
+        },
+        {
+          "type": "STRING",
+          "value": "Jul"
+        },
+        {
+          "type": "STRING",
+          "value": "Aug"
+        },
+        {
+          "type": "STRING",
+          "value": "Sep"
+        },
+        {
+          "type": "STRING",
+          "value": "Oct"
+        },
+        {
+          "type": "STRING",
+          "value": "Nov"
+        },
+        {
+          "type": "STRING",
+          "value": "Dec"
+        }
+      ]
+    },
+    "dom": {
+      "type": "PATTERN",
+      "value": "[0-9]{1,2}"
+    },
+    "time": {
+      "type": "PATTERN",
+      "value": "[0-9]{1,2}:[0-5][0-9]:[0-5][0-9]"
+    },
+    "tz": {
+      "type": "PATTERN",
+      "value": "[A-Z]+"
+    },
+    "year": {
+      "type": "PATTERN",
+      "value": "[0-9]{4}"
+    },
+    "author": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "name"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_sp"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "email"
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
+    "name": {
+      "type": "PATTERN",
+      "value": "[^<\\n]*[^<\\s]"
+    },
+    "email": {
+      "type": "PATTERN",
+      "value": "<[^>\\n]*>[ \\t]*"
+    },
+    "item": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "bullet"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "text"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_eol"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "continuation"
+          }
+        }
+      ]
+    },
+    "bullet": {
+      "type": "PATTERN",
+      "value": "- +"
+    },
+    "text": {
+      "type": "PATTERN",
+      "value": "[^\\n]*"
+    },
+    "continuation": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC",
+              "value": -1,
+              "content": {
+                "type": "PATTERN",
+                "value": "[ \\t]+[^\\n]*[^ \\t\\n]|[^ \\t\\n\\-][^\\n]*|-[^ \\n\\-][^\\n]*|--+[^\\n\\-][^\\n]*"
+              }
+            }
+          },
+          "named": true,
+          "value": "text"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_eol"
+        }
+      ]
+    },
+    "_sp": {
+      "type": "PATTERN",
+      "value": " +"
+    },
+    "_eol": {
+      "type": "PATTERN",
+      "value": "[ \\t]*\\r?\\n"
+    }
+  },
+  "extras": [],
+  "conflicts": [],
+  "precedences": [],
+  "externals": [],
+  "inline": [],
+  "supertypes": [],
+  "reserved": {}
+}

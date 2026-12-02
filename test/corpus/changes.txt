@@ -119,7 +119,7 @@ References
 Wed Dec  2 07:06:28 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
 
 - Fix a crash (gh#agama-project/agama#4235, bsc#12948).
-  Also boo#1234, jsc#PED-17039 and xbsc#12 (not a reference).
+  Also boo#1234, jsc#PED-17039 and xbsc#12, abc#111 (custom prefixes).
   Also bnc#99, fate#318 and CVE-2024-12345.
 
 --------------------------------------------------------------------------------
@@ -143,6 +143,8 @@ Wed Dec  2 07:06:28 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
       (reference)
       (reference)
       (continuation
+        (reference)
+        (reference)
         (reference)
         (reference))
       (continuation

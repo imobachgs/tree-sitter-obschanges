@@ -329,19 +329,19 @@
       "members": [
         {
           "type": "PATTERN",
-          "value": "gh#[A-Za-z0-9_.\\-]+\\/[A-Za-z0-9_.\\-]+#[0-9]+"
+          "value": "[A-Za-z][A-Za-z0-9_]*#[0-9]+"
         },
         {
           "type": "PATTERN",
-          "value": "(bsc|bnc|boo|fate)#[0-9]+"
+          "value": "[A-Za-z][A-Za-z0-9_]*#[A-Z][A-Z0-9]*-[0-9]+"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[A-Za-z][A-Za-z0-9_]*#[A-Za-z0-9_.\\-]+\\/[A-Za-z0-9_.\\-]+#[0-9]+"
         },
         {
           "type": "PATTERN",
           "value": "CVE-[0-9]{4}-[0-9]{4,}"
-        },
-        {
-          "type": "PATTERN",
-          "value": "jsc#[A-Z][A-Z0-9]*-[0-9]+"
         }
       ]
     },

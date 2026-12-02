@@ -41,20 +41,20 @@ reference is. Hence the output would be something like:
 ## References
 
 The following references are recognized and exposed as `reference` nodes. The
-parser does not distinguish between them.
+parser does not distinguish between them. The prefix can be anything (a
+letter followed by letters, digits or underscores), so private Open Build
+Service instances can define their own trackers.
 
-| Form                      | Example                   | Tracker                      |
-|---------------------------|---------------------------|------------------------------|
-| `gh#owner/repo#N`         | `gh#agama-project/agama#42` | GitHub issues/pull requests |
-| `bsc#N`                   | `bsc#12948`               | bugzilla.suse.com            |
-| `bnc#N`                   | `bnc#12948`               | bugzilla.novell.com          |
-| `boo#N`                   | `boo#12948`               | bugzilla.opensuse.org        |
-| `fate#N`                  | `fate#318`                | FATE                         |
-| `jsc#KEY-N`               | `jsc#PED-17039`           | JIRA                         |
-| `CVE-YYYY-NNNN`           | `CVE-2024-12345`          | CVE identifiers              |
+| Form                    | Example                     | Typical use                     |
+|-------------------------|-----------------------------|---------------------------------|
+| `prefix#N`              | `bsc#12948`, `abc#111`      | Bugzilla (`bsc`, `boo`, `bnc`), FATE (`fate`) |
+| `prefix#KEY-N`          | `jsc#PED-17039`             | JIRA                            |
+| `prefix#owner/repo#N`   | `gh#agama-project/agama#42` | GitHub issues and pull requests |
+| `CVE-YYYY-NNNN`         | `CVE-2024-12345`            | CVE identifiers                 |
 
-A reference must start at a word boundary: `(bsc#1)` is a reference, but
-`xbsc#1` is not.
+A reference must start at a word boundary: `(abc#1)` is a reference, and
+`xbsc#1` is a reference with the prefix `xbsc`. Text that does not follow one
+of the forms above, like `C#` or `page#anchor`, is not.
 
 ## Highlighting
 

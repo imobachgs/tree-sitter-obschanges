@@ -89,13 +89,19 @@ export default grammar({
     // are always found at a word boundary.
     _text: $ => /[A-Za-z0-9_]+|[ \t]+|[^A-Za-z0-9_ \t\r\n]/,
 
-    // gh#project/package#199, bsc#12948, bnc#12948, boo#12948, fate#318,
-    // jsc#PED-17039, CVE-2024-12345
+    // <prefix>#<id>, where the prefix is arbitrary so that private OBS
+    // instances can define their own trackers:
+    //
+    //   bsc#12948, abc#111           (number)
+    //   jsc#PED-17039                (KEY-number)
+    //   gh#project/package#199       (owner/repo#number)
+    //
+    // plus CVE-2024-12345.
     reference: $ => choice(
-      /gh#[A-Za-z0-9_.\-]+\/[A-Za-z0-9_.\-]+#[0-9]+/,
-      /(bsc|bnc|boo|fate)#[0-9]+/,
+      /[A-Za-z][A-Za-z0-9_]*#[0-9]+/,
+      /[A-Za-z][A-Za-z0-9_]*#[A-Z][A-Z0-9]*-[0-9]+/,
+      /[A-Za-z][A-Za-z0-9_]*#[A-Za-z0-9_.\-]+\/[A-Za-z0-9_.\-]+#[0-9]+/,
       /CVE-[0-9]{4}-[0-9]{4,}/,
-      /jsc#[A-Z][A-Z0-9]*-[0-9]+/,
     ),
 
     _sp: $ => / +/,

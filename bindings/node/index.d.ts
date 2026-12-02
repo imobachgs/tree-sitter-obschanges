@@ -25,10 +25,10 @@ type NodeInfo =
  *
  * @example
  * import Parser from "tree-sitter";
- * import SUSEChanges from "tree-sitter-susechanges";
+ * import OBSChanges from "tree-sitter-obschanges";
  *
  * const parser = new Parser();
- * parser.setLanguage(SUSEChanges);
+ * parser.setLanguage(OBSChanges);
  */
 declare const binding: {
   /**

@@ -1,11 +1,11 @@
 {
-  "name": "tree-sitter-susechanges",
+  "name": "tree-sitter-obschanges",
   "version": "0.1.0",
-  "description": "SUSE changes file",
+  "description": "Open Build Service changes file",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tree-sitter/tree-sitter-susechanges.git"
+    "url": "git+https://github.com/tree-sitter/tree-sitter-obschanges.git"
   },
   "funding": "",
   "license": "MIT",
@@ -20,7 +20,7 @@
     "incremental",
     "parsing",
     "tree-sitter",
-    "susechanges"
+    "obschanges"
   ],
   "files": [
     "grammar.js",

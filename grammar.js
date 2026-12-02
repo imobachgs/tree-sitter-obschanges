@@ -1,5 +1,5 @@
 /**
- * @file SUSE changes file
+ * @file Open Build Service changes file
  * @author Imobach González Sosa <igonzalezsosa@suse.com>
  * @license MIT
  */
@@ -8,7 +8,7 @@
 // @ts-check
 
 export default grammar({
-  name: "susechanges",
+  name: "obschanges",
 
   // Whitespace is significant (indentation, blank lines), so no extras.
   extras: $ => [],

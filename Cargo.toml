@@ -2,13 +2,13 @@
 authors = [ "Imobach González Sosa <igonzalezsosa@suse.com>" ]
 autoexamples = false
 categories = [ "parser-implementations", "parsing", "text-editors" ]
-description = "SUSE changes file"
+description = "Open Build Service changes file"
 edition = "2024"
-keywords = [ "incremental", "parsing", "tree-sitter", "susechanges" ]
+keywords = [ "incremental", "parsing", "tree-sitter", "obschanges" ]
 license = "MIT"
-name = "tree-sitter-susechanges"
+name = "tree-sitter-obschanges"
 readme = "README.md"
-repository = "https://github.com/tree-sitter/tree-sitter-susechanges"
+repository = "https://github.com/tree-sitter/tree-sitter-obschanges"
 version = "0.1.0"
 
 build = "bindings/rust/build.rs"

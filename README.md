@@ -1,4 +1,4 @@
-# tree-sitter-susechanges
+# tree-sitter-obschanges
 
 Tree-sitter grammar to parse (open)SUSE changes files. Assisted with Claude Code.
 
@@ -11,7 +11,7 @@ Here is an example of the format used. You can find more examples in
 -------------------------------------------------------------------
 Wed Dec  2 07:06:28 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
 
-- Initial implementation (gh#imobachgs/tree-sitter-susechanges#1).
+- Initial implementation (gh#imobachgs/tree-sitter-obschanges#1).
 ```
 
 This parser extracts the datetime, the author and the list of changes (items
@@ -72,5 +72,5 @@ npx tree-sitter parse FILE # print the syntax tree of a file
 
 ## Contributing
 
-If you want to contribute to `tree-sitter-susechanges`, feel free to open an issue or a pull
+If you want to contribute to `tree-sitter-obschanges`, feel free to open an issue or a pull
 request.

@@ -69,19 +69,33 @@ export default grammar({
     // A top-level "- " entry followed by its continuation lines.
     item: $ => seq(
       $.bullet,
-      $.text,
+      repeat($._inline),
       $._eol,
       repeat($.continuation),
     ),
 
     bullet: $ => /- +/,
 
-    text: $ => /[^\n]*/,
-
-    // Indented line, or any non-empty line not starting a new item/separator.
+    // Any non-empty line that is not a bullet item, separator or blank line.
     continuation: $ => seq(
-      alias(token(prec(-1, /[ \t]+[^\n]*[^ \t\n]|[^ \t\n\-][^\n]*|-[^ \n\-][^\n]*|--+[^\n\-][^\n]*/)), $.text),
+      repeat1($._inline),
       $._eol,
+    ),
+
+    _inline: $ => choice($.reference, $._text),
+
+    // Plain text is not exposed in the tree: it is split into words,
+    // whitespace runs and single punctuation characters so that references
+    // are always found at a word boundary.
+    _text: $ => /[A-Za-z0-9_]+|[ \t]+|[^A-Za-z0-9_ \t\r\n]/,
+
+    // gh#project/package#199, bsc#12948, bnc#12948, boo#12948, fate#318,
+    // jsc#PED-17039, CVE-2024-12345
+    reference: $ => choice(
+      /gh#[A-Za-z0-9_.\-]+\/[A-Za-z0-9_.\-]+#[0-9]+/,
+      /(bsc|bnc|boo|fate)#[0-9]+/,
+      /CVE-[0-9]{4}-[0-9]{4,}/,
+      /jsc#[A-Z][A-Z0-9]*-[0-9]+/,
     ),
 
     _sp: $ => / +/,

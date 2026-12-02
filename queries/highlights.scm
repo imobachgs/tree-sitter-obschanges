@@ -13,3 +13,4 @@
 (email) @string.special.url
 
 (bullet) @punctuation.special
+(reference) @markup.link.label

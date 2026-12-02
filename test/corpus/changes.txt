@@ -23,8 +23,7 @@ Thu Nov 26 10:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
         (name)
         (email)))
     (item
-      (bullet)
-      (text))))
+      (bullet))))
 
 ================================================================================
 Multi-line item and nested list
@@ -56,16 +55,12 @@ Wed Nov 25 11:42:38 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
         (email)))
     (item
       (bullet)
-      (text)
-      (continuation
-        (text))
-      (continuation
-        (text)))
+      (reference)
+      (continuation)
+      (continuation))
     (item
       (bullet)
-      (text)
-      (continuation
-        (text)))))
+      (continuation))))
 
 ================================================================================
 Multiple entries
@@ -98,8 +93,38 @@ Wed Jul  16 13:22:07 UTC 2025 - Clemens Famulla-Conrad <cfamullaconrad@suse.com>
         (name)
         (email)))
     (item
-      (bullet)
-      (text)))
+      (bullet)))
+  (change
+    (separator)
+    (header
+      (datetime
+        (dow)
+        (month)
+        (dom)
+        (time)
+        (tz)
+        (year))
+      (author
+        (name)
+        (email)))
+    (item
+      (bullet))
+    (item
+      (bullet))))
+
+================================================================================
+References
+================================================================================
+-------------------------------------------------------------------
+Wed Dec  2 07:06:28 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Fix a crash (gh#agama-project/agama#4235, bsc#12948).
+  Also boo#1234, jsc#PED-17039 and xbsc#12 (not a reference).
+  Also bnc#99, fate#318 and CVE-2024-12345.
+
+--------------------------------------------------------------------------------
+
+(source_file
   (change
     (separator)
     (header
@@ -115,7 +140,12 @@ Wed Jul  16 13:22:07 UTC 2025 - Clemens Famulla-Conrad <cfamullaconrad@suse.com>
         (email)))
     (item
       (bullet)
-      (text))
-    (item
-      (bullet)
-      (text))))
+      (reference)
+      (reference)
+      (continuation
+        (reference)
+        (reference))
+      (continuation
+        (reference)
+        (reference)
+        (reference)))))

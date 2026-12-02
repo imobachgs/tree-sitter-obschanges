@@ -10,7 +10,8 @@
         "changes"
       ],
       "injection-regex": "^susechanges$",
-      "class-name": "TreeSitterSusechanges"
+      "class-name": "TreeSitterSusechanges",
+      "highlights": "queries/highlights.scm"
     }
   ],
   "metadata": {

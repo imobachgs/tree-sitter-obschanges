@@ -61,6 +61,12 @@ of the forms above, like `C#` or `page#anchor`, is not.
 A highlight query is available in `queries/highlights.scm`. You can try it
 with `npx tree-sitter highlight FILE`.
 
+## Editor plugins
+
+The behavior that editor plugins built on this grammar share (highlighting roles, reference links,
+updating the datetime of an entry and navigation) is described in
+[docs/editor-behavior.md](docs/editor-behavior.md).
+
 ## Development
 
 ```

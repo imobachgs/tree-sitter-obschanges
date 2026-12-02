@@ -4,7 +4,10 @@
 //! tree-sitter [`Parser`], and then use the parser to parse some code:
 //!
 //! ```
-//! let code = r#"
+//! let code = r#"-------------------------------------------------------------------
+//! Wed Dec  2 07:06:28 UTC 2026 - Jane Doe <jane@example.com>
+//!
+//! - Initial version (bsc#12948).
 //! "#;
 //! let mut parser = tree_sitter::Parser::new();
 //! let language = tree_sitter_susechanges::LANGUAGE;

@@ -68,6 +68,7 @@ updating the datetime of an entry and navigation) is described in
 [docs/editor-behavior.md](docs/editor-behavior.md).
 
 - Emacs: [obschanges-ts-mode](https://github.com/imobachgs/obschanges-ts-mode/).
+- Neovim: [obschanges.nvim](https://github.com/imobachgs/obschanges.nvim/).
 
 ## Development
 

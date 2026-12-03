@@ -69,6 +69,7 @@ updating the datetime of an entry and navigation) is described in
 
 - Emacs: [obschanges-ts-mode](https://github.com/imobachgs/obschanges-ts-mode/).
 - Neovim: [obschanges.nvim](https://github.com/imobachgs/obschanges.nvim/).
+- Visual Studio Code: [vscode-obschanges](https://github.com/imobachgs/vscode-obschanges/).
 
 ## Development
 
